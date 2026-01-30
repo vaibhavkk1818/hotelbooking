@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>rooms - KK's Villa</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link th:href="@{/assets/img/favicon.png}" rel="icon">
+  <link th:href="@{/assets/img/apple-touch-icon.png}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Josefin+Sans:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+  <link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+  <link th:href="@{/assets/vendor/aos/aos.css}" rel="stylesheet">
+  <link th:href="@{/assets/vendor/glightbox/css/glightbox.min.css}" rel="stylesheet">
+  <link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link th:href="@{/assets/css/main.css}" rel="stylesheet">
+</head>
+
+<body class="rooms-page">
+
+  <header id="header" class="header sticky-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex justify-content-center justify-content-md-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-envelope d-flex align-items-center">
+            <a href="mailto:contact@example.com">contact@example.com</a>
+          </i>
+          <i class="bi bi-phone d-flex align-items-center ms-4">
+            <span>+1 5589 55488 55</span>
+          </i>
+        </div>
+        <div class="social-links d-none d-md-flex align-items-center">
+          <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="branding d-flex align-items-cente">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a th:href="@{/index}" class="logo d-flex align-items-center">
+             <h1 class="sitename">KK's Villa</h1>
+        </a>
+
+     <nav id="navmenu" class="navmenu">
+  <ul>
+    <li><a th:href="@{/}" class="active">Home</a></li>
+    <li><a th:href="@{/about}">About</a></li>
+    <li><a th:href="@{/rooms}">Rooms</a></li>
+
+    <li class="dropdown">
+      <a href="#"><span>Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+      <ul>
+        <li><a th:href="@{/restaurant}">Restaurant</a></li>
+        <li><a th:href="@{/offers}">Offers</a></li>
+        <li><a th:href="@{/events}">Events</a></li>
+        <li><a th:href="@{/gallery}">Gallery</a></li>
+        <li><a th:href="@{/booking}">Booking</a></li>
+        <li><a th:href="@{/404}">404 Page</a></li>
+        <li><a th:href="@{/starter-page}">Starter Page</a></li>
+      </ul>
+    </li>
+
+    <li><a th:href="@{/contact}">Contact</a></li>
+
+    <!-- 🔐 NOT LOGGED IN -->
+    <li th:if="${username == null}">
+      <a th:href="@{/login}">Login</a>
+    </li>
+    <li th:if="${username == null}">
+      <a th:href="@{/register}">Register</a>
+    </li>
+
+    <!-- ✅ LOGGED IN -->
+    <li th:if="${username != null}" class="dropdown">
+      <a href="#">
+        <span th:text="'Welcome, ' + ${username}">Welcome</span>
+        <i class="bi bi-chevron-down toggle-dropdown"></i>
+      </a>
+      <ul>
+        <li><a th:href="@{/logout}">Logout</a></li>
+        <li><a th:href="@{/booking}">My Bookings</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+</nav>
+
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1>Rooms</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a th:href="@{/}">Home</a></li>
+            <li class="current">Rooms</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Rooms Section -->
+    <section id="rooms-2" class="rooms-2 section">
+      <div class="container">
+<div class="rooms-grid">
+          <div class="row g-4">
+    <div class="col-xl-4 col-lg-6" th:each="room : ${rooms}">
+        <div class="room-card">
+            <div class="room-image">
+                <img th:src="@{${room.image}}" th:alt="${room.title}" class="img-fluid">
+
+                <div class="room-features">
+                    <span class="feature-badge" th:text="${room.viewType}"></span>
+                    <span class="feature-badge" th:text="${room.roomType}"></span>
+                </div>
+            </div>
+
+            <div class="room-content">
+                <div class="room-header">
+                    <h3 th:text="${room.title}"></h3>
+
+                    <div class="room-rating">
+                        <i class="bi bi-star-fill"
+                           th:each="star : ${#numbers.sequence(1, room.rating)}"></i>
+                    </div>
+                </div>
+
+                <p class="room-description" th:text="${room.description}"></p>
+
+                <div class="room-amenities">
+                    <span><i class="bi bi-people"></i> 
+                        <span th:text="'Up to ' + ${room.capacity} + ' guests'"></span>
+                    </span>
+                    <span><i class="bi bi-wifi"></i> Free WiFi</span>
+                    <span><i class="bi bi-tv"></i> Smart TV</span>
+                </div>
+
+                <div class="room-footer">
+                    <div class="room-price">
+                        <span class="price-from">From</span>
+                        <span class="price-amount" th:text="'$' + ${room.price}"></span>
+                        <span class="price-period">/ night</span>
+                    </div>
+
+                   <a th:href="@{/room/{id}(id=${room.id})}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+          </div>
+        </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

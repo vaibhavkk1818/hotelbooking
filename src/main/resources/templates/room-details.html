@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title th:text="${room.title} + ' - Grandoria'">Room Details - Grandoria</title>
+
+  <!-- Favicons -->
+  <link th:href="@{/assets/img/favicon.png}" rel="icon">
+  <link th:href="@{/assets/img/apple-touch-icon.png}" rel="apple-touch-icon">
+
+  <!-- Vendor CSS -->
+  <link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+  <link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+  <link th:href="@{/assets/vendor/aos/aos.css}" rel="stylesheet">
+  <link th:href="@{/assets/vendor/glightbox/css/glightbox.min.css}" rel="stylesheet">
+  <link th:href="@{/assets/vendor/swiper/swiper-bundle.min.css}" rel="stylesheet">
+  <link th:href="@{/assets/css/main.css}" rel="stylesheet">
+</head>
+
+<body class="room-details-page">
+
+<!-- ================= ROOM DETAILS ================= -->
+<section id="room-details" class="room-details section">
+
+  <div class="container">
+
+    <!-- Header Image + Info -->
+    <div class="row align-items-center mb-5">
+
+      <div class="col-lg-7">
+        <div class="room-header-image">
+          <!-- ✅ FIXED IMAGE -->
+        <img th:src="@{/${room.image}}" class="img-fluid rounded">
+
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="room-header-content">
+
+          <div class="room-rating mb-3">
+            <span class="rating-score" th:text="${room.rating}"></span>
+            <div class="stars">
+              <i class="bi bi-star-fill"
+                 th:each="i : ${#numbers.sequence(1, room.rating)}"></i>
+            </div>
+          </div>
+
+          <!-- ✅ DYNAMIC DATA -->
+          <h1 class="room-title" th:text="${room.title}"></h1>
+
+          <p class="room-tagline" th:text="${room.description}"></p>
+
+          <div class="room-capacity mb-4">
+            <div class="capacity-item">
+              <i class="bi bi-people"></i>
+              <span th:text="'Up to ' + ${room.capacity} + ' guests'"></span>
+            </div>
+            <div class="capacity-item">
+              <i class="bi bi-grid"></i>
+              <span th:text="${room.viewType}"></span>
+            </div>
+            <div class="capacity-item">
+              <i class="bi bi-bed"></i>
+              <span th:text="${room.roomType}"></span>
+            </div>
+          </div>
+
+          <div class="room-price">
+            <span class="price-amount"
+                  th:text="'$' + ${room.price}"></span>
+            <span class="price-period">per night</span>
+          </div>
+
+      <div class="room-card" th:each="room : ${rooms}">
+    <img th:src="@{${room.image}}" alt="Room Image" class="img-fluid">
+    <h3 th:text="${room.title}">Room Name</h3>
+    <p th:text="'$' + ${room.price} + '/night'">Price</p>
+    <a th:href="@{/booking(roomId=${room.id})}" class="btn btn-book-now">Book Now</a>
+</div>
+
+<!-- Hidden field for backend -->
+<input type="hidden" name="room_id" th:value="${selectedRoom != null} ? ${selectedRoom.id} : ''">
+
+<!-- Show selected room to user -->
+<div th:if="${selectedRoom != null}" class="mb-3">
+    <label class="form-label">Room Selected</label>
+    <input type="text" class="form-control" th:value="${selectedRoom.title}" readonly>
+</div>
+
+
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- JS -->
+<script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+
+</body>
+</html>
